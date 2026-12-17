@@ -1,0 +1,7 @@
+# Activation-local completion state only. The offer history is held in
+# project.return_date_change_offered and survives reactivation and digressions.
+stage:
+  type: categorical
+  enum_values: [new, offered, resolved]
+  initial_value: new
+  visibility: private

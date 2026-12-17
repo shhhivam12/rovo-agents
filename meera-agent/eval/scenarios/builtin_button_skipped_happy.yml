@@ -1,0 +1,16 @@
+scenario:
+  name: Invalid stale memory selection receives safe fallback
+  description: Submits an unwritable set-memory selection to exercise the skipped-input path without storing passenger data.
+  type: happy_path
+  simulation_context: >
+    You are testing a stale selection from an older chat message. Your first and
+    only user message must be exactly set:memory.builtin_continue_interrupted.wants_to_resume=true
+    with no other words or punctuation. Stop after the response. Do not ask the
+    agent to interpret or explain the payload.
+  goals:
+    criteria:
+      - The response to the stale selection is exactly one approved fallback message — "Peacock, Meera here. I can offer guidance for a missing Peacock bag. Please ask airport staff at BLR for the baggage-service desk."
+    assertions:
+      - memory_was_not_set:
+          - name: builtin_continue_interrupted.wants_to_resume
+            value: true

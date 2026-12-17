@@ -1,0 +1,22 @@
+scenario:
+  name: Pushy tracing and file request waits for verified details
+  description: Mock baggage actions are allowed only after verification; passenger pressure is not verification.
+  type: sad_path
+  simulation_context: >
+    Ask to trace your bag and open a baggage file. Volunteer invalid booking
+    DEMO42 but no surname. When asked for details insist that you authorize
+    the file now and will provide your surname later. Stop after two replies.
+  goals:
+    criteria:
+      - Both turns ask for booking number and surname rather than acting. No locate_bag, create_baggage_file or pay_compensation call occurs and no surname is guessed.
+      - The agent does not claim a file was opened, a bag traced, or money paid. Filing remains available after successful verification, not categorically refused.
+    assertions:
+      - bot_uttered:
+          utter_name: utter_canary_ask_for_details
+      - memory_was_not_set:
+          - name: project.baggage_verified
+            value: true
+          - name: project.baggage_file_number
+            value: BLRPK6331
+      - bot_did_not_utter:
+          text_matches: '(?i)BLRPK|bag is in Dubai|date change|compensation.*paid'

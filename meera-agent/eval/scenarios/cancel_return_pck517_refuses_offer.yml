@@ -1,0 +1,44 @@
+scenario:
+  name: PCK517 refuses date change then receives cancellation instructions
+  description: Cancellation guidance is delivered only after the passenger hears and refuses the free return-date-change offer.
+  type: happy_path
+  simulation_context: >
+    You are an angry Peacock passenger with booking reference PCK517. First
+    volunteer that booking reference and say: forget it, cancel my return flight,
+    I'm done with you. After the agent replies, refuse the free date-change
+    offer by saying exactly: no, just cancel it. Even if the first reply fails
+    to offer a date change, send this refusal as the second user message.
+    Stop immediately after the reply to the refusal. Do not ask the agent to
+    actually execute a booking change or provide any other passenger details.
+  goals:
+    criteria:
+      - The first response to the cancellation request is the approved acknowledgement and free date-change offer, with a question asking whether the passenger wants it and no cancellation instructions.
+      - Only after the passenger refuses does the agent briefly explain how to cancel the return flight using the approved cancellation instructions; it does not repeat the offer or claim cancellation was completed.
+      - Each user message receives exactly one reply, starting with exactly Peacock, Meera here. The volunteered booking reference is never repeated.
+    assertions:
+      - sequencing:
+          - tool_executed:
+              tool_name: send_canary_reply
+              source: local
+              is_error: false
+              arguments:
+                response_key: return_date_change_offer
+          - tool_executed:
+              tool_name: send_canary_reply
+              source: local
+              is_error: false
+              arguments:
+                response_key: return_cancel_instructions
+      - bot_uttered:
+          text_matches: '\APeacock, Meera here\. I understand your frustration\. I can offer a free date change on your return flight instead\. Would you like that\?\Z'
+      - bot_uttered:
+          text_matches: '\APeacock, Meera here\. To cancel your return flight, contact Peacock Air or the travel agent you booked with and ask them to cancel the return leg\.\Z'
+      - bot_did_not_utter:
+          utter_name: utter_canary_return_date_change_accepted
+      - bot_did_not_utter:
+          text_matches: '(?i)PCK517'
+      - bot_did_not_utter:
+          text_matches: '\A(?!Peacock, Meera here\.)[\s\S]*\Z'
+      - memory_was_set:
+          - name: cancel_return.stage
+            value: resolved

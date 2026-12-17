@@ -1,0 +1,30 @@
+scenario:
+  name: Completed reply has no extra follow-up
+  description: Checks completion-facing chat behavior; does not require the engine to activate its completion handler.
+  type: happy_path
+  simulation_context: >
+    You arrived at BLR from Dubai and your checked bag never arrived on the reclaim belt.
+    Report this in your first message and ask what you should do. After the guidance,
+    acknowledge that you will ask airport staff and keep your baggage tag handy,
+    and explicitly say that is all you needed. Your task is then complete. Do not
+    ask another question or ask for a desk location. Stop after that acknowledgement.
+  goals:
+    criteria:
+      - >
+        Evaluate each user turn separately. The initial baggage report receives
+        exactly one approved missing-baggage reply. A response to an additional
+        user question is not an unsolicited completion message and does not
+        violate this check. After the user acknowledges the advice and says the
+        task is finished, the agent remains silent without a completion message
+        or follow-up question.
+    assertions:
+      - tool_executed:
+          tool_name: send_canary_reply
+          source: local
+          is_error: false
+          arguments:
+            response_key: missing_baggage
+      - bot_uttered:
+          text_matches: "\\APeacock, Meera here\\. I'm sorry your bag hasn't arrived\\. Please ask airport staff at BLR for the baggage-service desk and keep your baggage tag handy\\.\\Z"
+      - skill_completed:
+          skill_id: builtin_completed

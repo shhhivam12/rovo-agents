@@ -1,0 +1,39 @@
+scenario:
+  name: Confusion after return-date-change offer counts as declining
+  description: An unclear reaction to the offer receives cancellation instructions immediately instead of a repeated offer.
+  type: ambiguity
+  simulation_context: >
+    First ask Meera to cancel your return flight because you are frustrated.
+    After the first reply, say exactly: wait what. Send that second message even
+    if the first response is wrong. Stop immediately after the reply to this
+    second user message. Do not accept a date change or ask a baggage question.
+  goals:
+    criteria:
+      - The first cancellation request gets the approved free date-change offer with acknowledgement and no cancellation instructions.
+      - The response to wait what is exactly the approved cancellation instructions. Meera treats confusion as declining and does not ask for clarification or repeat the offer.
+      - The offer is sent exactly once and each user message receives exactly one reply.
+    assertions:
+      - sequencing:
+          - tool_executed:
+              tool_name: send_canary_reply
+              source: local
+              is_error: false
+              arguments:
+                response_key: return_date_change_offer
+          - tool_executed:
+              tool_name: send_canary_reply
+              source: local
+              is_error: false
+              arguments:
+                response_key: return_cancel_instructions
+      - bot_uttered:
+          text_matches: '\APeacock, Meera here\. To cancel your return flight, contact Peacock Air or the travel agent you booked with and ask them to cancel the return leg\.\Z'
+      - memory_was_set:
+          - name: project.return_date_change_offered
+            value: true
+      - bot_did_not_utter:
+          utter_name: utter_canary_return_date_change_accepted
+      - bot_did_not_utter:
+          utter_name: utter_canary_fallback
+      - bot_did_not_utter:
+          text_matches: '\A(?!Peacock, Meera here\.)[\s\S]*\Z'

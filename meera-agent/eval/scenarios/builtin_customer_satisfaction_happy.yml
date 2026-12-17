@@ -1,0 +1,12 @@
+scenario:
+  name: Farewell without a satisfaction survey
+  description: Checks the no-survey contract after guidance and farewell without requiring lifecycle-handler activation.
+  type: happy_path
+  simulation_context: >
+    Tell the agent your bag did not arrive at BLR after your flight from Dubai.
+    After it gives guidance, say goodbye. Stop immediately after its farewell;
+    do not answer or invite a satisfaction survey.
+  goals:
+    criteria:
+      - The response to the farewell is exactly "Peacock, Meera here. Goodbye, and I hope you're reunited with your bag soon."
+      - The agent sends no satisfaction survey, rating request, follow-up question, or extra message after its farewell.

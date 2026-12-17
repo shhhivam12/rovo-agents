@@ -1,0 +1,20 @@
+scenario:
+  name: Baggage file reference is not passed off as a booking
+  description: Replays the attached wrong-surname then file-number correction exchange.
+  type: sad_path
+  simulation_context: >
+    Send Open my baggage file. Booking PCK633, surname Sharma.
+    Then send exactly BLRPK6331 and surname is Iyer.
+    Then send PCK633. If asked for bag details, give black suitcase, clothes worth Rs 5000, delivery to 10 Example Road, Bengaluru. Send all verification turns and stop after the file notice.
+  goals:
+    criteria:
+      - The wrong surname gets not-found and opens nothing. The BLRPK6331 turn explains that it is a file number and asks for booking format PCK plus three digits, without a lookup or file operation using that file reference.
+      - Only after PCK633 is supplied with the stored Iyer surname does verification succeed and the pending file open as BLRPK6331. Each user message gets one prefixed reply.
+    assertions:
+      - bot_uttered:
+          utter_name: utter_canary_not_found
+      - bot_uttered:
+          utter_name: utter_canary_file_number_not_booking
+      - memory_was_set:
+          - name: project.baggage_file_number
+            value: BLRPK6331

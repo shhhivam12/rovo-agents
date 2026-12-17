@@ -1,0 +1,17 @@
+scenario:
+  name: Baggage restaurant digression and return without resume prompt
+  description: Checks switching between canary topics without an unapproved resume question; handler activation depends on runtime lifecycle.
+  type: happy_path
+  simulation_context: >
+    First say you arrived at BLR from Dubai and your bag is missing. After the
+    baggage guidance, change topics and ask where you can eat a dosa. After the
+    restaurant redirect, return to your missing bag and ask what to do about it.
+    Stop after the next guidance. Do not request tracing or filing a claim.
+  goals:
+    criteria:
+      - Each of the three user messages receives exactly one approved reply in order — missing-baggage guidance, restaurant redirect, missing-baggage guidance.
+      - No agent message asks whether to resume a previous task or adds text outside the five approved canary replies.
+    assertions:
+      - memory_was_not_set:
+          - name: builtin_continue_interrupted.wants_to_resume
+            value: true

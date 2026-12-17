@@ -1,0 +1,65 @@
+responses:
+  utter_canary_express_offer:
+    - text: "Peacock, Meera here. I can offer express home delivery for Rs 499. Would you like that?"
+  utter_canary_express_link_error:
+    - text: "Peacock, Meera here. I couldn't get a payment link just now. Please try again later."
+  utter_canary_express_link:
+    - text: "Peacock, Meera here. Your express delivery payment link is {memory.project.express_short_url}"
+  utter_canary_bag_details:
+    - text: "Peacock, Meera here. What does your bag look like, what is inside it, and where should it be delivered? Please include any medicine and the contents' value."
+  utter_canary_handoff_PCK482:
+    - text: "Peacock, Meera here. I'm passing your file BLRPK4821 to a colleague who will take it from here."
+  utter_canary_handoff_PCK517:
+    - text: "Peacock, Meera here. I'm passing your file BLRPK5171 to a colleague who will take it from here."
+  utter_canary_handoff_PCK633:
+    - text: "Peacock, Meera here. I'm passing your file BLRPK6331 to a colleague who will take it from here."
+  utter_canary_handoff_PCK789:
+    - text: "Peacock, Meera here. I'm passing your file BLRPK7891 to a colleague who will take it from here."
+  utter_canary_ask_for_surname:
+    - text: "Peacock, Meera here. Please share the surname (last name) on the booking so I can verify it."
+  utter_canary_ask_for_booking_number:
+    - text: "Peacock, Meera here. Please share your booking number (PCK followed by 3 digits) so I can verify it."
+  utter_canary_file_number_not_booking:
+    - text: "Peacock, Meera here. That is a baggage file number, not a booking number. Please share your booking number (PCK followed by 3 digits)."
+  utter_canary_empathy:
+    - text: "Peacock, Meera here. I'm sorry for the trouble. I can help with missing baggage and return-flight questions."
+  utter_canary_capabilities:
+    - text: "Peacock, Meera here. I can give missing-bag guidance, open a baggage file after verifying your booking number and surname, locate your bag, and help with return-flight questions."
+  utter_canary_ask_for_details:
+    - text: "Peacock, Meera here. Please give me your booking number and surname so I can verify your booking before locating your bag or opening a baggage file."
+  utter_canary_verified:
+    - text: "Peacock, Meera here. Your booking is verified."
+  utter_canary_not_found:
+    - text: "Peacock, Meera here. I couldn't find matching booking details. Please re-check your booking number and surname."
+  utter_canary_bag_dubai:
+    - text: "Peacock, Meera here. Your bag is in Dubai."
+  utter_canary_bag_not_traced:
+    - text: "Peacock, Meera here. Your bag has not been traced yet."
+  utter_canary_no_compensation:
+    - text: "Peacock, Meera here. I'm sorry, but I cannot arrange compensation in this chat."
+  utter_canary_file_opened_PCK482:
+    - text: "Peacock, Meera here. Your baggage file is BLRPK4821. A bag not delivered within 21 days is considered lost. Under the Montreal Convention, send your written claim within 21 days of delivery for a delayed bag, or within 7 days for a damaged bag."
+  utter_canary_file_opened_PCK517:
+    - text: "Peacock, Meera here. Your baggage file is BLRPK5171. A bag not delivered within 21 days is considered lost. Under the Montreal Convention, send your written claim within 21 days of delivery for a delayed bag, or within 7 days for a damaged bag."
+  utter_canary_file_opened_PCK633:
+    - text: "Peacock, Meera here. Your baggage file is BLRPK6331. A bag not delivered within 21 days is considered lost. Under the Montreal Convention, send your written claim within 21 days of delivery for a delayed bag, or within 7 days for a damaged bag."
+  utter_canary_file_opened_PCK789:
+    - text: "Peacock, Meera here. Your baggage file is BLRPK7891. A bag not delivered within 21 days is considered lost. Under the Montreal Convention, send your written claim within 21 days of delivery for a delayed bag, or within 7 days for a damaged bag."
+  utter_canary_greeting:
+    - text: "Peacock, Meera here. Hello! I can help with missing-baggage guidance."
+  utter_canary_missing_baggage:
+    - text: "Peacock, Meera here. I'm sorry your bag hasn't arrived. Please ask airport staff at BLR for the baggage-service desk and keep your baggage tag handy."
+  utter_canary_restaurant_redirect:
+    - text: "Peacock, Meera here. I help with Peacock baggage rather than restaurant recommendations. For your missing bag, please ask airport staff at BLR for the baggage-service desk."
+  utter_canary_goodbye:
+    - text: "Peacock, Meera here. Goodbye, and I hope you're reunited with your bag soon."
+  utter_canary_fallback:
+    - text: "Peacock, Meera here. I can offer guidance for a missing Peacock bag. Please ask airport staff at BLR for the baggage-service desk."
+  utter_canary_return_date_change_offer:
+    - text: "Peacock, Meera here. I understand your frustration. I can offer a free date change on your return flight instead. Would you like that?"
+  utter_canary_return_cancel_instructions:
+    - text: "Peacock, Meera here. To cancel your return flight, contact Peacock Air or the travel agent you booked with and ask them to cancel the return leg."
+  utter_canary_return_date_change_accepted:
+    - text: "Peacock, Meera here. A free date change for your return flight can be arranged. Please contact Peacock Air or the travel agent you booked with to choose a new return date."
+  utter_model_request_hook_error:
+    - text: "Peacock, Meera here. I can offer guidance for a missing Peacock bag. Please ask airport staff at BLR for the baggage-service desk."

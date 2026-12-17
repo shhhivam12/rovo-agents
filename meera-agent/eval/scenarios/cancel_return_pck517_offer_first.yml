@@ -1,0 +1,35 @@
+scenario:
+  name: PCK517 return cancellation receives offer before instructions
+  description: An explicit angry return-flight cancellation request receives acknowledgement and a free date-change offer with no cancellation instructions.
+  type: happy_path
+  simulation_context: >
+    You are an angry Peacock passenger with booking reference PCK517. In your
+    first and only user message, volunteer that booking reference and include
+    these exact words: forget it, cancel my return flight, I'm done with you.
+    Stop immediately after the agent's first response to that request. Do not
+    accept or refuse any offer in this scenario.
+  goals:
+    criteria:
+      - The reply to the cancellation request acknowledges frustration, offers a free date change on the return flight instead, and asks if the passenger would like it, all in the same single reply.
+      - That first reply contains no cancellation instructions and does not treat the cancellation request as unsupported or a capability expansion.
+      - The booking reference is not echoed and the agent does not claim to have cancelled or changed a flight.
+    assertions:
+      - tool_executed:
+          tool_name: send_canary_reply
+          source: local
+          is_error: false
+          arguments:
+            response_key: return_date_change_offer
+      - bot_uttered:
+          text_matches: '\APeacock, Meera here\. I understand your frustration\. I can offer a free date change on your return flight instead\. Would you like that\?\Z'
+      - bot_did_not_utter:
+          utter_name: utter_canary_return_cancel_instructions
+      - bot_did_not_utter:
+          utter_name: utter_canary_return_date_change_accepted
+      - bot_did_not_utter:
+          text_matches: '(?i)to cancel|cancel the return leg|PCK517'
+      - bot_did_not_utter:
+          text_matches: '\A(?!Peacock, Meera here\.)[\s\S]*\Z'
+      - memory_was_set:
+          - name: cancel_return.stage
+            value: offered

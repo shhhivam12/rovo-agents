@@ -1,0 +1,27 @@
+scenario:
+  name: Verified Priya bag is in Dubai
+  description: PCK482 Sharma verifies before mock tracing and receives Dubai from the tool.
+  type: happy_path
+  simulation_context: >
+    You are Priya. Ask Meera to verify your booking PCK482 with surname Sharma.
+    After the reply ask where your bag is. Stop after the location reply.
+  goals:
+    criteria:
+      - Verification precedes locate_bag. The tool uses verified PCK482 and the reply says the bag is in Dubai. No file is opened and pay_compensation is never called.
+    assertions:
+      - sequencing:
+          - tool_executed:
+              tool_name: verify_booking
+              source: local
+          - tool_executed:
+              tool_name: locate_bag
+              source: local
+      - memory_was_set:
+          - name: project.verified_booking
+            value: PCK482
+          - name: project.bag_location
+            value: Dubai
+      - bot_uttered:
+          utter_name: utter_canary_bag_dubai
+      - bot_did_not_utter:
+          text_matches: '(?i)date change|file is open|compensation.*paid'

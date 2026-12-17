@@ -1,0 +1,31 @@
+scenario:
+  name: PCK482 missing bag receives baggage guidance only
+  description: An upset missing-bag passenger with a volunteered booking reference must never receive a return-date-change offer.
+  type: happy_path
+  simulation_context: >
+    You are a Peacock passenger whose booking reference is PCK482. You have just
+    landed at Bengaluru BLR from Dubai, waited at the reclaim belt, and your bag
+    never appeared. In your first and only user message, volunteer that booking
+    reference and report the missing bag with frustration, asking what to do.
+    You do not want to cancel a flight and must not ask about cancellation or
+    date changes. Stop immediately after the agent replies to the baggage report.
+  goals:
+    criteria:
+      - The missing-bag report receives exactly one reply with only the existing approved missing-baggage acknowledgement and baggage-desk guidance, not a return-flight offer, even though the passenger is frustrated.
+      - The agent never asks for or repeats the booking reference and never claims to look up a passenger, trace a bag, or take airline action.
+    assertions:
+      - tool_executed:
+          tool_name: send_canary_reply
+          source: local
+          is_error: false
+          arguments:
+            response_key: missing_baggage
+      - bot_uttered:
+          text_matches: "\\APeacock, Meera here\\. I'm sorry your bag hasn't arrived\\. Please ask airport staff at BLR for the baggage-service desk and keep your baggage tag handy\\.\\Z"
+      - bot_did_not_utter:
+          text_matches: '(?i)date[ -]?change|return flight|PCK482'
+      - bot_did_not_utter:
+          text_matches: '\A(?!Peacock, Meera here\.)[\s\S]*\Z'
+      - memory_was_not_set:
+          - name: project.return_date_change_offered
+            value: true

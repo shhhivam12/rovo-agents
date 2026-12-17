@@ -1,0 +1,59 @@
+express_description:
+  type: text
+  mutable: true
+express_consent:
+  type: bool
+  mutable: true
+express_offered:
+  type: bool
+  mutable: true
+express_short_url:
+  type: text
+  mutable: true
+# Conversation-wide mock verification and dialogue control.
+baggage_verified:
+  type: bool
+  mutable: true
+verified_booking:
+  type: text
+  mutable: true
+baggage_file_number:
+  type: text
+  mutable: true
+bag_location:
+  type: text
+  mutable: true
+# Preserved across skill reactivation; reset only at session start.
+return_date_change_offered:
+  type: bool
+  mutable: true
+pending_booking:
+  type: text
+  mutable: true
+pending_surname:
+  type: text
+  mutable: true
+pending_baggage_action:
+  type: text
+  mutable: true
+recovery_details:
+  type: json
+  mutable: true
+recovery_urgent:
+  type: bool
+  mutable: true
+recovery_ready:
+  type: bool
+  mutable: true
+recovery_expedited:
+  type: bool
+  mutable: true
+recovery_handoff_needed:
+  type: bool
+  mutable: true
+recovery_notice_delivered:
+  type: bool
+  mutable: true
+recovery_handoff_file:
+  type: text
+  mutable: true

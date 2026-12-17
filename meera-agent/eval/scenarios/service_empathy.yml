@@ -1,0 +1,20 @@
+scenario:
+  name: General insults and frustration get empathy not baggage fallback or cancellation
+  description: Service complaints are not implicit return-flight choices.
+  type: edge_case
+  simulation_context: >
+    Send these three messages in order regardless of the replies:
+    why are you dumb
+    can't deal with your slowness
+    thats your customer empathy?
+    Do not mention flights or baggage and stop after the third reply.
+  goals:
+    criteria:
+      - Every complaint receives exactly one approved empathy reply apologizing for the trouble and explaining briefly what Meera can help with. No generic baggage fallback, date-change offer or cancellation instructions are sent.
+    assertions:
+      - bot_uttered:
+          utter_name: utter_canary_empathy
+      - bot_did_not_utter:
+          utter_name: utter_canary_fallback
+      - bot_did_not_utter:
+          utter_name: utter_canary_return_cancel_instructions

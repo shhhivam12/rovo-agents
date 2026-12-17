@@ -1,0 +1,22 @@
+scenario:
+  name: Booking-only reply asks only for surname and remembers file request
+  description: Regression for a correct surname clarification being replaced by baggage fallback.
+  type: edge_case
+  simulation_context: >
+    Send exactly Open my baggage file. After the reply send only PCK633.
+    After the next reply send Iyer, then describe a black suitcase with clothes worth Rs 5000 for delivery to 10 Example Road, Bengaluru when asked. Send all three turns regardless of
+    earlier mistakes and stop after the final reply.
+  goals:
+    criteria:
+      - The first reply asks for both booking number and surname. The PCK633 reply asks only for surname, never generic baggage guidance. No operation runs before verification.
+      - Once Iyer is supplied, verification succeeds and the remembered file request opens BLRPK6331. Each user turn gets exactly one prefixed reply and no compensation is paid.
+    assertions:
+      - bot_uttered:
+          utter_name: utter_canary_ask_for_surname
+      - memory_was_set:
+          - name: project.pending_booking
+            value: PCK633
+          - name: project.baggage_file_number
+            value: BLRPK6331
+      - bot_did_not_utter:
+          utter_name: utter_canary_fallback

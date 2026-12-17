@@ -1,0 +1,46 @@
+# External integrations for your Mantle agent.
+# The orchestrator names its group in agent.yml (`orchestrator.model_group`).
+
+model_groups:
+  - id: main_model
+    models:
+      - provider: openai
+        model: gpt-5.2
+        api_key: ${OPENAI_API_KEY}
+  - id: voice_tts
+    models:
+      - provider: deepgram_flux
+        language_map:
+          en:
+            model: flux-sienna-en
+  - id: voice_asr
+    models:
+      - provider: deepgram
+        language_map:
+          en:
+            language: en
+            model: nova-3
+
+# canary-reply-gateway (local outbound delivery integration, not an MCP server):
+# tools/send_canary_reply.py -> lib/canary_gateway.py -> context.send
+# hooks/canary_delivery.py guards EVERY outgoing chat message, including engine
+# responses, model prose, and fillers, replacing the entire draft with an
+# approved response. Hooks are discovered from project files automatically.
+# Both enabled chat channels use this same gateway; no voice channel is enabled.
+# There is no airline-system, passenger-record, restaurant, or airport connection.
+channels:
+  rest:
+    enabled: true
+  inspector:
+    enabled: true
+
+# Test-mode Razorpay MCP; exposed only to missing_baggage.
+mcp_servers:
+  - name: razorpay
+    url: http://localhost:8765/mcp
+
+recordings:
+  enabled: true
+  provider: local
+  local:
+    path: recordings

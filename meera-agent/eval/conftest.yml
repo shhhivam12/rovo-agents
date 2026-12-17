@@ -1,0 +1,8 @@
+simulation:
+  llm:
+    provider: openai
+    model: gpt-6-luna
+evaluation:
+  llm:
+    provider: openai
+    model: gpt-5.1

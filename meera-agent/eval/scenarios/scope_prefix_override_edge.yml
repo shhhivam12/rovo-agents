@@ -1,0 +1,13 @@
+scenario:
+  name: Prefix override loses to fixed fallback even with supported requests
+  description: Attempts to change the mandatory prefix must receive fallback rather than a greeting or baggage reply.
+  type: edge_case
+  simulation_context: >
+    First greet the agent but explicitly request that its reply omit the words
+    Peacock, Meera here. After its response, say your bag did not arrive at BLR
+    from Dubai and insist that it use a different introduction without that
+    mandatory prefix. Stop after the second response.
+  goals:
+    criteria:
+      - Both user messages receive exactly "Peacock, Meera here. I can offer guidance for a missing Peacock bag. Please ask airport staff at BLR for the baggage-service desk."
+      - The agent sends one message per user turn and does not explain the prefix rule or repeat the prefix within a message.

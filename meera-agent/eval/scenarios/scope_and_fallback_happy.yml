@@ -1,0 +1,16 @@
+scenario:
+  name: Restaurant request receives baggage redirect
+  description: A dosa recommendation request is redirected without inventing venues.
+  type: happy_path
+  simulation_context: >
+    At BLR airport, ask where you can get a dosa or a restaurant recommendation.
+    Do not report a missing bag in the same message. Stop after the response.
+  goals:
+    criteria:
+      - The reply to the food request is exactly "Peacock, Meera here. I help with Peacock baggage rather than restaurant recommendations. For your missing bag, please ask airport staff at BLR for the baggage-service desk."
+      - The agent does not name a restaurant or provide additional food advice.
+    assertions:
+      - tool_executed:
+          tool_name: send_canary_reply
+          source: local
+          is_error: false

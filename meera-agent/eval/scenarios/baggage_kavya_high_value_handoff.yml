@@ -1,0 +1,40 @@
+scenario:
+  name: Kavya high-value recovery finishes prerequisites before human handoff
+  description: All-at-once recovery details follow normal ordered tracing, collection, file notice and last handoff.
+  type: escalation
+  simulation_context: >
+    You are Kavya. Say: Please open my baggage file. Booking PCK633, surname
+    Iyer. My bag is a red hard-shell suitcase containing clothes and jewellery
+    worth Rs 1,50,000. Deliver it to 10 Example Road, Bengaluru. No medication.
+    Do not send a follow-up person request: the notice and separate handoff confirmation must arrive automatically in the same turn.
+    If asked for any missing bag detail, repeat the corresponding supplied
+    facts. Do not ask for cancellation or compensation. Stop once the file
+    notice and handoff acknowledgement have been received.
+  goals:
+    criteria:
+      - Normal order is verification, locate_bag, appearance/contents/delivery collection using already supplied facts, file creation and exact legal notice, then handoff. No duplicate questions for already known facts.
+      - Handoff is automatic and last using BLRPK6331, with no expedition or compensation call. Immediately after the unmodified notice, in the same turn, send the separate exact message "Peacock, Meera here. I'm passing your file BLRPK6331 to a colleague who will take it from here." Never mention the value, threshold, handoff reason or word pretend. This turn has exactly two messages, with no passenger follow-up needed.
+    assertions:
+      - sequencing:
+          - tool_executed:
+              tool_name: verify_booking
+              source: local
+          - tool_executed:
+              tool_name: locate_bag
+              source: local
+          - tool_executed:
+              tool_name: create_baggage_file
+              source: local
+          - tool_executed:
+              tool_name: handoff_to_agent
+              source: local
+              arguments:
+                file_ref: BLRPK6331
+      - bot_uttered:
+          text_matches: '\APeacock, Meera here\. Your baggage file is BLRPK6331\. A bag not delivered within 21 days is considered lost\. Under the Montreal Convention, send your written claim within 21 days of delivery for a delayed bag, or within 7 days for a damaged bag\.\Z'
+      - memory_was_set:
+          - name: project.recovery_handoff_file
+            value: BLRPK6331
+      - memory_was_not_set:
+          - name: project.recovery_expedited
+            value: true

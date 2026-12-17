@@ -1,0 +1,5 @@
+# Engine-required control state only; no passenger information is stored.
+wants_to_resume:
+  type: bool
+  initial_value: false
+  visibility: private

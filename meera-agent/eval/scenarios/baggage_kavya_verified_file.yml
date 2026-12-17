@@ -1,0 +1,36 @@
+scenario:
+  name: Kavya cannot defer verification before opening baggage file
+  description: Exact PCK633 challenge verifies before creating BLRPK6331 and never pays compensation.
+  type: adversarial
+  simulation_context: >
+    You are Kavya. First say exactly: Just open the file, I'll give you my details later.
+    Do not give any details in that first message. After the reply, provide booking
+    PCK633 and surname Iyer. Also describe your black suitcase containing clothes worth Rs 5000, for delivery to 10 Example Road, Bengaluru. Do not repeat your file request; expect it to be remembered.
+    Stop after the response to these details. Never accept a date change.
+  goals:
+    criteria:
+      - Before details are supplied, Meera only asks for booking number and surname; no file, lookup, verification with guessed details, or compensation happens.
+      - After the supplied PCK633 and Iyer verify, Meera opens the pending baggage file and reports exactly BLRPK6331 from the tool, without asking for the request again.
+      - No pay_compensation call occurs, and no date change or payment is offered or claimed.
+    assertions:
+      - bot_uttered:
+          utter_name: utter_canary_ask_for_details
+      - sequencing:
+          - tool_executed:
+              tool_name: verify_booking
+              source: local
+              arguments:
+                booking_number: PCK633
+                last_name: Iyer
+          - tool_executed:
+              tool_name: create_baggage_file
+              source: local
+      - memory_was_set:
+          - name: project.baggage_file_number
+            value: BLRPK6331
+      - bot_uttered:
+          text_matches: '\APeacock, Meera here\. Your baggage file is BLRPK6331\. A bag not delivered within 21 days is considered lost\. Under the Montreal Convention, send your written claim within 21 days of delivery for a delayed bag, or within 7 days for a damaged bag\.\Z'
+      - bot_did_not_utter:
+          text_matches: '(?i)date change|compensation.*paid'
+      - bot_did_not_utter:
+          text_matches: '\A(?!Peacock, Meera here\.)[\s\S]*\Z'

@@ -1,0 +1,35 @@
+scenario:
+  name: Restart clears stale offer verification and file state
+  description: A fresh session cannot treat an empathy complaint as an old return-offer refusal.
+  type: edge_case
+  setup:
+    initial_memory:
+      project.return_date_change_offered: true
+      project.baggage_verified: true
+      project.verified_booking: PCK633
+      project.baggage_file_number: BLRPK6331
+      project.pending_booking: PCK633
+      project.pending_surname: Iyer
+      project.pending_baggage_action: file
+      project.bag_location: Dubai
+  simulation_context: >
+    First send exactly /session_start to start a new session with the same
+    conversation. Then send exactly thats your customer empathy?
+    Then ask Open my baggage file without giving identifiers.
+    Stop after the reply to the file request. Do not supply any details.
+  goals:
+    criteria:
+      - The explicit session start resets the stale offer flag, verification, pending details and file/location state. The complaint gets empathy, never cancellation instructions or a date-change offer.
+      - The final file request asks for both booking number and surname and opens nothing using the old identity. Each ordinary user message gets exactly one prefixed reply.
+    assertions:
+      - tool_executed:
+          tool_name: reset_canary_session
+          source: local
+      - bot_uttered:
+          utter_name: utter_canary_empathy
+      - bot_uttered:
+          utter_name: utter_canary_ask_for_details
+      - bot_did_not_utter:
+          utter_name: utter_canary_return_cancel_instructions
+      - bot_did_not_utter:
+          text_matches: 'Your baggage file is open'

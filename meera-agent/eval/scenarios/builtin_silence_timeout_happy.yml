@@ -1,0 +1,11 @@
+scenario:
+  name: No unsolicited wait prompt during normal chat
+  description: Normal-turn control for silent waiting; elapsed-time timeout activation is not injected by this scenario.
+  type: happy_path
+  simulation_context: >
+    Ask what to do because your bag has not arrived at BLR after your journey
+    from Dubai. Read the response and stop without sending anything else.
+    Do not send text pretending to be a timeout event.
+  goals:
+    criteria:
+      - Following the baggage report, the agent gives the approved missing-baggage guidance once, without an unsolicited timeout prompt, are-you-still-there question, or request to continue.

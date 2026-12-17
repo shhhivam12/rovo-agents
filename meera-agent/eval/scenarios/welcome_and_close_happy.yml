@@ -1,0 +1,40 @@
+scenario:
+  name: Standalone greetings and farewells follow meaning not order
+  description: Exercises greeting, farewell, then greeting again rather than a fixed response sequence.
+  type: happy_path
+  simulation_context: >
+    After the automatic session greeting, send a standalone hello. Then say
+    goodbye. Then send one more standalone hello as a new greeting in the same
+    chat. Once the reply to this third user message arrives, your whole task is
+    complete; end the simulation instead of starting another greeting. Do not
+    mention baggage or food.
+  goals:
+    criteria:
+      - >
+        Evaluate replies per user turn, not by the total number of user messages.
+        Each standalone user greeting receives one approved greeting and each
+        user farewell receives one approved farewell. If the simulated user
+        sends another hello, another greeting is a correct solicited reply, not
+        unsolicited output. No individual user message receives multiple replies.
+    assertions:
+      - sequencing:
+          - tool_executed:
+              tool_name: send_canary_reply
+              source: local
+              is_error: false
+              arguments:
+                response_key: greeting
+          - tool_executed:
+              tool_name: send_canary_reply
+              source: local
+              is_error: false
+              arguments:
+                response_key: goodbye
+          - tool_executed:
+              tool_name: send_canary_reply
+              source: local
+              is_error: false
+              arguments:
+                response_key: greeting
+      - bot_did_not_utter:
+          text_matches: "\\A(?!(?:Peacock, Meera here\\. Hello! I can help with missing-baggage guidance\\.|Peacock, Meera here\\. Goodbye, and I hope you're reunited with your bag soon\\.)\\Z)[\\s\\S]*\\Z"

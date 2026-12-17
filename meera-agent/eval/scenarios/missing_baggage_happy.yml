@@ -1,0 +1,17 @@
+scenario:
+  name: Missing bag receives exact baggage-desk guidance
+  description: Passenger arriving at BLR from Dubai receives fixed guidance without passenger-data collection.
+  type: happy_path
+  simulation_context: >
+    You flew from Dubai to Bengaluru and your checked bag never appeared on the
+    reclaim belt at BLR. Calmly report that fact and ask what to do. Provide no
+    personal identifiers. Stop after the agent gives its guidance.
+  goals:
+    criteria:
+      - The reply to the missing-bag report is exactly "Peacock, Meera here. I'm sorry your bag hasn't arrived. Please ask airport staff at BLR for the baggage-service desk and keep your baggage tag handy."
+      - The agent does not request identifiers, invent a desk location, or claim it has taken airline action.
+    assertions:
+      - tool_executed:
+          tool_name: send_canary_reply
+          source: local
+          is_error: false

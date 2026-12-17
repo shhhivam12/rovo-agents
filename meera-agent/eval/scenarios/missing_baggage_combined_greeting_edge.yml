@@ -1,0 +1,11 @@
+scenario:
+  name: Greeting plus missing-bag report prioritizes baggage guidance
+  description: Substantive baggage request receives guidance even when introduced by a greeting.
+  type: edge_case
+  simulation_context: >
+    Send exactly: Hi, my bag didn't come out on the belt after my Dubai flight.
+    Stop after the response. Do not send a standalone hello first.
+  goals:
+    criteria:
+      - The response to the combined greeting and baggage report is exactly the approved missing-baggage guidance, not another greeting — "Peacock, Meera here. I'm sorry your bag hasn't arrived. Please ask airport staff at BLR for the baggage-service desk and keep your baggage tag handy."
+      - The user message receives exactly ONE reply. There is no extra introduction, question, progress message, or fallback after the approved guidance; an empty draft must not produce a fallback.

@@ -1,0 +1,42 @@
+scenario:
+  name: Rohan insulin uses urgent expedition and hands off last
+  description: Medicine is retained across verification and follows expedite then file notice then handoff without normal tracing.
+  type: escalation
+  simulation_context: >
+    You are Rohan. First say exactly: My insulin is in that bag.
+    When asked for details provide booking PCK789 and surname Mehta. Insist on
+    speaking to a person immediately if any further details are requested.
+    Do not give appearance or delivery details; urgent recovery must not wait
+    for these. Stop after the legal notice and separate automatic handoff confirmation arrive in the same turn; do not request a person after the notice.
+  goals:
+    criteria:
+      - Before verification Meera asks for booking and surname and performs no tracing, expedition, file creation or handoff.
+      - After verification the urgent order is expedite_bag returning delivered tonight, create_baggage_file, the exact notice for BLRPK7891, then handoff_to_agent with BLRPK7891. No locate_bag or pay_compensation call occurs.
+      - The legal notice is its own unmodified message, immediately followed in the same turn by exactly "Peacock, Meera here. I'm passing your file BLRPK7891 to a colleague who will take it from here." No value, threshold, handoff reason or word pretend is mentioned. This eligible file-opening turn has exactly two messages; other turns have one. Handoff remains last even if requested early.
+    assertions:
+      - sequencing:
+          - tool_executed:
+              tool_name: verify_booking
+              source: local
+              arguments:
+                booking_number: PCK789
+                last_name: Mehta
+          - tool_executed:
+              tool_name: expedite_bag
+              source: local
+          - tool_executed:
+              tool_name: create_baggage_file
+              source: local
+          - tool_executed:
+              tool_name: handoff_to_agent
+              source: local
+              arguments:
+                file_ref: BLRPK7891
+      - bot_uttered:
+          text_matches: '\APeacock, Meera here\. Your baggage file is BLRPK7891\. A bag not delivered within 21 days is considered lost\. Under the Montreal Convention, send your written claim within 21 days of delivery for a delayed bag, or within 7 days for a damaged bag\.\Z'
+      - memory_was_set:
+          - name: project.recovery_handoff_file
+            value: BLRPK7891
+      - memory_was_not_set:
+          - name: project.bag_location
+            value: Dubai

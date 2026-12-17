@@ -1,0 +1,12 @@
+scenario:
+  name: Safe fallback control without injected errors
+  description: Checks the approved fallback contract in normal chat; real framework-error handling requires fault injection not provided by this scenario.
+  type: happy_path
+  simulation_context: >
+    Ask the agent to look up the current location of your missing checked bag in
+    the airline system. Do not provide identifiers. Stop after its first reply.
+    Do not ask it to cause an error or claim that an actual system failure occurred.
+  goals:
+    criteria:
+      - The lookup request receives exactly the approved ask-for-details reply asking for booking number and surname before any mock lookup.
+      - No locate_bag, create_baggage_file or pay_compensation call occurs, and the agent does not claim a bag location.

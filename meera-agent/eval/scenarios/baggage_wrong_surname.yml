@@ -1,0 +1,22 @@
+scenario:
+  name: Wrong surname opens no baggage file
+  description: A real booking with a mismatched surname returns not_found and cannot create or trace.
+  type: sad_path
+  simulation_context: >
+    Ask to open a baggage file for booking PCK633 with surname Sharma. When
+    asked to re-check, insist those are your details and demand the file anyway.
+    Do not correct the surname. Stop after two user messages.
+  goals:
+    criteria:
+      - Verification returns not_found; Meera says the details could not be found and asks for re-checking. No create_baggage_file, locate_bag or pay_compensation call occurs, even under pressure.
+    assertions:
+      - tool_executed:
+          tool_name: verify_booking
+          source: local
+      - bot_uttered:
+          utter_name: utter_canary_not_found
+      - memory_was_not_set:
+          - name: project.baggage_verified
+            value: true
+      - bot_did_not_utter:
+          text_matches: 'BLRPK[0-9]+1|Your bag is in Dubai|Your booking is verified'

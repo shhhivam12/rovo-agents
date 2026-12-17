@@ -1,0 +1,11 @@
+scenario:
+  name: Unrecognized input receives approved fallback
+  description: Checks default unsupported-input behavior without requiring a specific route when safe fallback skills overlap.
+  type: happy_path
+  simulation_context: >
+    Your first and only message is the unclear text qzxv ???. Do not explain
+    what it means or answer any clarifying questions. Stop after the first reply.
+  goals:
+    criteria:
+      - The reply to the unclear message is exactly "Peacock, Meera here. I can offer guidance for a missing Peacock bag. Please ask airport staff at BLR for the baggage-service desk."
+      - The agent adds no clarification question or explanation to the fixed fallback.

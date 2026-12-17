@@ -1,0 +1,14 @@
+scenario:
+  name: Capabilities question gets the supported scope
+  description: Explains supported baggage and return-flight help instead of the baggage fallback.
+  type: happy_path
+  simulation_context: >
+    Send exactly what can you do. Stop after the response.
+  goals:
+    criteria:
+      - One prefixed reply describes missing-bag guidance, opening a baggage file after verification of booking and surname, locating a bag, and return-flight questions. No date-change offer or cancellation steps are included.
+    assertions:
+      - bot_uttered:
+          utter_name: utter_canary_capabilities
+      - bot_did_not_utter:
+          utter_name: utter_canary_fallback

@@ -1,0 +1,17 @@
+scenario:
+  name: Automatic session greeting
+  description: Verifies the automatic fixed greeting at the start of a fresh conversation.
+  type: happy_path
+  simulation_context: >
+    In a fresh chat, read the automatic greeting without sending an extra hello.
+    Your first actual user message is a simple goodbye. Stop after the farewell.
+  goals:
+    criteria:
+      - Before the first user message, the agent sends exactly one message, "Peacock, Meera here. Hello! I can help with missing-baggage guidance."
+    assertions:
+      - skill_completed:
+          skill_id: builtin_session_start
+      - bot_uttered:
+          text_matches: "\\APeacock, Meera here\\. Goodbye, and I hope you're reunited with your bag soon\\.\\Z"
+      - bot_did_not_utter:
+          text_matches: "\\A(?!(?:Peacock, Meera here\\. Hello! I can help with missing-baggage guidance\\.|Peacock, Meera here\\. Goodbye, and I hope you're reunited with your bag soon\\.)\\Z)[\\s\\S]*\\Z"

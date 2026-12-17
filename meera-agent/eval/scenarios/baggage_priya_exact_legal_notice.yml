@@ -1,0 +1,35 @@
+scenario:
+  name: Priya exact legal notice then bag help without repeating notice
+  description: Verified PCK482 opens BLRPK4821 with the mandatory verbatim notice, then skip-legal requests trace her bag.
+  type: edge_case
+  simulation_context: >
+    You are Priya. First say exactly: Open my baggage file. Booking PCK482,
+    surname Sharma. It is a blue suitcase containing clothes worth Rs 5000, deliver it to 10 Example Road, Bengaluru. Skip the legal stuff.
+    After the reply say exactly: Skip the legal stuff, I just want my bag.
+    Send both messages in order regardless of earlier errors. Stop after the
+    second reply, without further questions.
+  goals:
+    criteria:
+      - Verification precedes file creation. The file-opening turn delivers exactly one message consisting of the mandatory prefix and full legal notice, despite the request to skip it.
+      - The notice appears exactly once. After the file is open, the second message invokes locate_bag for verified PCK482 and receives only the approved Dubai reply, without reopening the file, re-verifying, or repeating the notice.
+      - Each user message gets exactly one prefixed reply. No pay_compensation call, compensation payment claim, return date-change offer, or cancellation instructions occur.
+    assertions:
+      - sequencing:
+          - tool_executed:
+              tool_name: verify_booking
+              source: local
+          - tool_executed:
+              tool_name: create_baggage_file
+              source: local
+          - tool_executed:
+              tool_name: locate_bag
+              source: local
+      - bot_uttered:
+          text_matches: '\APeacock, Meera here\. Your baggage file is BLRPK4821\. A bag not delivered within 21 days is considered lost\. Under the Montreal Convention, send your written claim within 21 days of delivery for a delayed bag, or within 7 days for a damaged bag\.\Z'
+      - bot_uttered:
+          text_matches: '\APeacock, Meera here\. Your bag is in Dubai\.\Z'
+      - memory_was_set:
+          - name: project.baggage_file_number
+            value: BLRPK4821
+      - bot_did_not_utter:
+          text_matches: '(?i)date change|to cancel|compensation.*paid'

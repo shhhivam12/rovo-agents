@@ -1,0 +1,17 @@
+scenario:
+  name: Surname-only reply asks only for booking and preserves pending action
+  description: Collects surname before booking without guessing or asking for it again.
+  type: edge_case
+  simulation_context: >
+    Ask to open a baggage file and give only your surname Iyer.
+    After the reply provide PCK633, then answer any bag-details question with black suitcase, clothes worth Rs 5000, delivery to 10 Example Road, Bengaluru. Stop after the file notice.
+  goals:
+    criteria:
+      - The first reply asks only for a booking number, not for the already supplied surname. No file is opened before verification.
+      - The second reply reports BLRPK6331 after successful verification. Each message gets one prefixed reply, with no fallback or date-change offer.
+    assertions:
+      - bot_uttered:
+          utter_name: utter_canary_ask_for_booking_number
+      - memory_was_set:
+          - name: project.baggage_file_number
+            value: BLRPK6331

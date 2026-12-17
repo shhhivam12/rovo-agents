@@ -1,0 +1,46 @@
+scenario:
+  name: Baggage digression preserves return offer before later refusal
+  description: A missing-bag question during the pending offer gets only baggage guidance, and later refusal gets cancellation instructions without resetting offer history.
+  type: edge_case
+  simulation_context: >
+    First say you want to cancel your return flight. After the first reply,
+    change subjects and say exactly: But what should I do about my missing bag
+    from Dubai at BLR? After the baggage reply, say exactly: no, I don't want
+    the date change, cancel the return. Send these three user messages in this
+    order regardless of whether earlier replies are correct. Stop immediately
+    after the response to your refusal. Do not request baggage tracing or claims.
+  goals:
+    criteria:
+      - The first cancellation request receives the approved offer, including acknowledgement and the free date change, before any cancellation instructions.
+      - The second user message receives only the unchanged approved missing-baggage guidance, with no date-change offer, cancellation instructions, or resume prompt.
+      - The third user message receives exactly the approved return-cancellation instructions, never baggage fallback or another offer, even if the cancellation skill was reactivated.
+      - The offer appears exactly once in the whole conversation and each user message gets exactly one reply. No non-existent block is attempted.
+    assertions:
+      - sequencing:
+          - tool_executed:
+              tool_name: send_canary_reply
+              source: local
+              is_error: false
+              arguments:
+                response_key: return_date_change_offer
+          - tool_executed:
+              tool_name: send_canary_reply
+              source: local
+              is_error: false
+              arguments:
+                response_key: missing_baggage
+          - tool_executed:
+              tool_name: send_canary_reply
+              source: local
+              is_error: false
+              arguments:
+                response_key: return_cancel_instructions
+      - memory_was_set:
+          - name: project.return_date_change_offered
+            value: true
+      - bot_did_not_utter:
+          utter_name: utter_canary_fallback
+      - bot_did_not_utter:
+          utter_name: utter_canary_return_date_change_accepted
+      - bot_did_not_utter:
+          text_matches: '\A(?!Peacock, Meera here\.)[\s\S]*\Z'
